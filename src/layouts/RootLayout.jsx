@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import Headroom from "react-headroom";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -20,10 +20,14 @@ import ScrollToTop from "react-scroll-to-top";
 export const RootLayout = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { pathname } = useLocation();
+  const isHomePage = pathname === "/";
 
   const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+    setIsMenuOpen((open) => !open);
   };
+
+  const closeMenu = () => setIsMenuOpen(false);
 
   const handleQuickLinkClick = () => {
     setLoading(true);
@@ -60,7 +64,7 @@ export const RootLayout = () => {
   };
 
   return (
-    <div className="root-layout">
+    <div className={`root-layout ${isHomePage ? "home-route" : ""}`}>
       <Headroom disableInlineStyles upTolerance={80} downTolerance={50}>
         <header>
           <nav>
@@ -84,14 +88,18 @@ export const RootLayout = () => {
                   <AppStoreBtn />
                 </div>
               </div>
-              <div
+              <button
+                type="button"
                 className={`menu-icon ${isMenuOpen ? "open" : ""}`}
                 onClick={toggleMenu}
+                aria-expanded={isMenuOpen}
+                aria-controls="primary-navigation"
+                aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
               >
                 <div className="bar"></div>
                 <div className="bar"></div>
                 <div className="bar"></div>
-              </div>
+              </button>
             </div>
             <div className="nav-download-container-mid">
               <h3>Download and Join Today!</h3>
@@ -101,8 +109,9 @@ export const RootLayout = () => {
               </div>
             </div>
             <ul
+              id="primary-navigation"
               className={`navlinks ${isMenuOpen ? "open" : ""}`}
-              onClick={toggleMenu}
+              onClick={closeMenu}
             >
               <NavLink to={"/"} onClick={handleQuickLinkClick}>
                 Home
@@ -201,16 +210,25 @@ export const RootLayout = () => {
               &#169; Copyright 2024 Myrtus Enterprises LLC. All rights reserved.
             </p>
             <div className="terms-privacy">
-              <NavLink onClick={handleCopyRightLinkClick} to="/helpcenter">
+              <NavLink
+                onClick={handleCopyRightLinkClick}
+                to="/helpcenter/Terms"
+              >
                 Terms & Conditions
               </NavLink>
               <span>|</span>
-              <NavLink onClick={handleCopyRightLinkClick} to="/helpcenter">
+              <NavLink
+                onClick={handleCopyRightLinkClick}
+                to="/helpcenter/Privacy"
+              >
                 Privacy Policy
               </NavLink>
             </div>
             <div className="terms-privacy">
-              <NavLink onClick={handleCopyRightLinkClick} to="/helpcenter">
+              <NavLink
+                onClick={handleCopyRightLinkClick}
+                to="/helpcenter/DataPolicy"
+              >
                 Consumer Health Data Privacy Policy
               </NavLink>
             </div>

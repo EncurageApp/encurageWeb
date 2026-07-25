@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { SitePageHero } from "../components/SitePageHero";
 
 export const HelpCenter = () => {
   const outletRef = useRef(null);
@@ -45,20 +46,19 @@ export const HelpCenter = () => {
         />
       </Helmet>
       <main className="help-layout">
-        <section className="hc-hero-container">
-          <div className="hc-hero-container-text">
-            <h2 data-aos="fade-in" data-aos-delay="400">
-              Your Questions, answered.
-            </h2>
-
-            <p data-aos="fade-in" data-aos-delay="700">
+        <SitePageHero
+          title="Your Questions, answered."
+          variant="help"
+          imageAlt="Father and daughter sharing a comforting hug"
+          className="hc-hero-container"
+        >
+            <p>
               Whether you’re looking for more information about our services and
               policies, have specific questions about the app, or want to get in
               touch with us, we gathered all assistance channels here for your
               convenience.
             </p>
-          </div>
-        </section>
+        </SitePageHero>
 
         <div className="hc-nav-container">
           <NavLink

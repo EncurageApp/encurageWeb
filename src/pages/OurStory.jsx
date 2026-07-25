@@ -12,6 +12,7 @@ import EmailIcon from "../imgs/encurage/email-icon.png";
 
 //components
 import { TimeLine } from "../components/TimeLine";
+import { SitePageHero } from "../components/SitePageHero";
 
 export const OurStory = () => {
   useEffect(() => {
@@ -57,9 +58,12 @@ export const OurStory = () => {
         <link rel="canonical" href={canonical} />
       </Helmet>
       <main className="OurStory-page">
-        <section className="OurStory-hero">
-          <h2>Meet the Founders</h2>
-        </section>
+        <SitePageHero
+          title="Meet the Founders"
+          variant="story"
+          imageAlt="A founder sharing a moment with his child"
+          className="OurStory-hero"
+        />
 
         <section className="f-OurStory-container">
           <div>
@@ -77,7 +81,7 @@ export const OurStory = () => {
                 </p>
               </div>
             </div>
-            <div class="animated-border-quote">
+            <div className="animated-border-quote">
               <blockquote>
                 <p>
                   <q>
@@ -140,7 +144,7 @@ export const OurStory = () => {
                 </p>
               </div>
             </div>
-            <div class="animated-border-quote">
+            <div className="animated-border-quote">
               <blockquote>
                 <p>
                   <q>
@@ -223,9 +227,8 @@ export const OurStory = () => {
                       type="email"
                       name="Email"
                       placeholder="Enter your email address"
-                      autoComplete
+                      autoComplete="email"
                       required
-                      checked
                     />
                     <button className="cta-btn-home">Subscribe</button>
                   </form>

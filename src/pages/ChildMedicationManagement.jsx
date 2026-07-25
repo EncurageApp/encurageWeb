@@ -8,6 +8,7 @@ import { ChildrenStats } from "../components/ChildrenStats";
 import { GooglePlayBtn } from "../components/GooglePlayBtn";
 import { AppStoreBtn } from "../components/AppStoreBtn";
 import { HealthCollapsible } from "../components/HealthCollapsible";
+import { SitePageHero } from "../components/SitePageHero";
 import { Link } from "react-router-dom";
 
 //Images
@@ -74,15 +75,13 @@ export const ChildMedicationManagement = () => {
         <link rel="canonical" href={canonical} />
       </Helmet>
       <main className="health-page">
-        <section className="ch-hero-container">
-          <div className="ch-hero-container-img"></div>
-
-          <div className="ch-hero-container-text">
-            <h2 data-aos="fade-in" data-aos-delay="400">
-              It's Complicated
-            </h2>
-
-            <p data-aos="fade-in" data-aos-delay="700">
+        <SitePageHero
+          title="It's Complicated"
+          variant="challenges"
+          imageAlt="Parent caring for a child at home"
+          className="ch-hero-container"
+        >
+            <p>
               Managing your child’s health involves wearing many hats and taking
               care of multiple tasks every day, year round.
               <br />
@@ -99,8 +98,7 @@ export const ChildMedicationManagement = () => {
               surprise, then, that medication errors caused by parents and
               caregivers occur in staggering numbers.
             </p>
-          </div>
-        </section>
+        </SitePageHero>
 
         <div className="ch-download-break">
           <p>Download and Explore</p>
@@ -285,7 +283,7 @@ export const ChildMedicationManagement = () => {
                     children in the house will get sick, too. Dosing multiple
                     children at a time elevates the risk for errors.
                   </p>
-                  <Link to="MedicationManagementTools" onClick={handleLink}>
+                  <Link to="/MedicationManagementTools" onClick={handleLink}>
                     <button className="cta-btn-home">
                       Explore Our Solutions
                     </button>

@@ -5,6 +5,7 @@ import { useLocation } from "react-router-dom";
 import { AppStoreButton, GooglePlayButton } from "react-mobile-app-button";
 import { AppStoreBtn } from "../components/AppStoreBtn";
 import { GooglePlayBtn } from "../components/GooglePlayBtn";
+import { SitePageHero } from "../components/SitePageHero";
 
 //Icons
 import Icon1 from "../imgs/icons/reviewIcon1.png";
@@ -59,18 +60,17 @@ export const Reviews = () => {
         <link rel="canonical" href={canonical} />
       </Helmet>
       <main className="review-page">
-        <section className="review-hero-container">
-          <div className="review-hero-container-img"></div>
-          <div className="review-hero-container-text">
-            <h2 data-aos="fade-in" data-aos-delay="400">
-              Real reviews from parents like you
-            </h2>
-            <p data-aos="fade-in" data-aos-delay="700">
+        <SitePageHero
+          title="Real reviews from parents like you"
+          variant="reviews"
+          imageAlt="Happy family enjoying time together"
+          className="review-hero-container"
+        >
+            <p>
               Experiences shared by parents on the App Store that
               <span> every family can identify with. </span>
             </p>
-          </div>
-        </section>
+        </SitePageHero>
 
         <section className="review-container">
           <div data-aos="fade-right" className="review-box box-1">

@@ -12,6 +12,7 @@ import "./css/ChildMedicationManagement.css";
 import "./css/MedicationManagementTools.css";
 import "./css/Reviews.css";
 import "./css/NotFound.css";
+import "./css/SiteRefresh.css";
 
 import App from "./App";
 

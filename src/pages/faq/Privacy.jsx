@@ -83,7 +83,8 @@ export const Privacy = () => {
           using the App and Our Services.
           <br />
           The personal information You provide to Us may include:
-          <ul>
+        </p>
+        <ul>
             <li>
               <p>
                 <span>Contact and account data information:</span> Your name;
@@ -148,7 +149,8 @@ export const Privacy = () => {
                 which We will use as described in this Privacy Policy.
               </p>
             </li>
-          </ul>
+        </ul>
+        <p>
           All of the above categories and types of personal information, or any
           part thereof, will be referred to in this Privacy Policy as “Personal
           Information”.

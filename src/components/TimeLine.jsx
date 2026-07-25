@@ -80,7 +80,7 @@ export const TimeLine = () => {
               contentArrowStyle={{
                 borderRight: "10px solid #008080",
               }}
-              key={element.key}
+              key={element.id}
               date={element.date}
               dateClassName="timeline-date"
               iconStyle={isIconEven ? iconOdd : iconEven}

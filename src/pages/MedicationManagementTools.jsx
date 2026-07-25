@@ -7,6 +7,7 @@ import { useLocation } from "react-router-dom";
 //components
 import { GooglePlayBtn } from "../components/GooglePlayBtn";
 import { AppStoreBtn } from "../components/AppStoreBtn";
+import { SitePageHero } from "../components/SitePageHero";
 
 //images
 
@@ -106,72 +107,76 @@ export const MedicationManagementTools = () => {
         <link rel="canonical" href={canonical} />
       </Helmet>
       <main className="MedicationManagementTools-page">
-        <section className="af-hero-container">
-          <div className="af-hero-container-img"></div>
-          <div className="af-hero-container-text">
-            <h2 data-aos="fade-in" data-aos-delay="400">
-              Just Add TLC
-            </h2>
-
-            <p data-aos="fade-in" data-aos-delay="700">
+        <SitePageHero
+          title="Just Add TLC"
+          variant="tools"
+          imageAlt="Parent and child spending time together"
+          className="af-hero-container"
+        >
+            <p>
               Every aspect of caring for your child at home has its own
               dedicated feature, built and designed for{" "}
               <span>the needs of your family</span>, following
               <span> extensive research</span>, medical vetting, and valuable{" "}
               <span>feedback from parents.</span>
             </p>
-          </div>
-        </section>
+        </SitePageHero>
 
         <section className="features-container">
           <div className="feature-card-wrapper">
-            <div
+            <button
+              type="button"
               onClick={() => scrollToSection(asNeededRef)}
-              className="feature-card "
+              className="feature-card"
             >
               <div>
                 <h3>As-Needed Medication Management</h3>
               </div>
               <img src={HighFrequency} width={60} alt="thermometer" />
-            </div>
-            <div
+            </button>
+            <button
+              type="button"
               onClick={() => scrollToSection(scheduledRef)}
-              className="feature-card "
+              className="feature-card"
             >
               <h3>Scheduled Medication Management</h3>
               <img src={Schedule} width={60} alt="pill with arrow around it" />
-            </div>
-            <div
+            </button>
+            <button
+              type="button"
               onClick={() => scrollToSection(healthRef)}
               className="feature-card"
             >
               <h3>Comprehensive Health Tracking Tool</h3>
               <img src={Heart} width={60} alt="clipboard with heart" />
-            </div>
+            </button>
 
-            <div
+            <button
+              type="button"
               onClick={() => scrollToSection(careGiverRef)}
-              className="feature-card "
+              className="feature-card"
             >
               <h3>Caregivers Management</h3>
               <img src={People} width={60} alt="3 caregiver" />
-            </div>
+            </button>
 
-            <div
+            <button
+              type="button"
               onClick={() => scrollToSection(healthRef)}
-              className="feature-card "
+              className="feature-card"
             >
               <h3>Health Journal</h3>
               <img src={Journal} width={60} alt="journal pad" />
-            </div>
+            </button>
 
-            <div
+            <button
+              type="button"
               onClick={() => scrollToSection(babyRef)}
-              className="feature-card "
+              className="feature-card"
             >
               <h3>Baby Tracker</h3>
               <img src={DailyLife} width={60} alt="pill with arrow around it" />
-            </div>
+            </button>
           </div>
         </section>
 
